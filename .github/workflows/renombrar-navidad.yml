@@ -1,0 +1,21 @@
+name: Renombrar videos de Navidad
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/renombrar-navidad.yml]
+permissions:
+  contents: write
+jobs:
+  renombrar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Renombrar y limpiar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv -f feliz-navidad-es-completo.mp4 feliz-navidad-es.mp4
+          git mv -f merry-christmas-en-completo.mp4 merry-christmas-en.mp4
+          git rm .github/workflows/renombrar-navidad.yml
+          git commit -m "Renombrar videos de Navidad a feliz-navidad-es.mp4 y merry-christmas-en.mp4"
+          git push
